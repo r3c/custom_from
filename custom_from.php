@@ -99,9 +99,9 @@ class custom_from extends rcube_plugin
         // Early return if current message is unknown
         $rcmail = rcmail::get_instance();
         $storage = $rcmail->get_storage();
-        $headers = $message_uid !== null ? $storage->get_message($message_uid) : null;
+        $headers = $message_uid !== null ? $storage->get_message($message_uid) : false;
 
-        if (!$headers) {
+        if ($headers === false) {
             return;
         }
 
