@@ -99,10 +99,19 @@ final class CustomFromTest extends TestCase
     public static function message_compose_should_set_state_provider(): array
     {
         return array(
-            // Missing message shouldn't match anything
+            // Message with no lookup key shouldn't match anything
             array(
                 'unknown',
                 array('to' => 'alice@primary.ext'),
+                array(self::RULES => 'to=o'),
+                array(),
+                null,
+                null
+            ),
+            // Missing message shouldn't match anything
+            array(
+                'uid',
+                null,
                 array(self::RULES => 'to=o'),
                 array(),
                 null,
@@ -292,7 +301,7 @@ final class CustomFromTest extends TestCase
     }
 
     #[DataProvider('message_compose_should_set_state_provider')]
-    public function test_message_compose_should_set_state($uid_key, $message, $config_values, $user_prefs, $expected_identity, $expected_sender): void
+    public function test_message_compose_should_set_state($uid_key, $message_fields, $config_values, $user_prefs, $expected_identity, $expected_sender): void
     {
         $identity1 = array('identity_id' => '1', 'email' => 'alice@primary.ext', 'name' => 'Alice', 'standard' => '0');
         $identity2 = array('identity_id' => '2', 'email' => 'bob@primary.ext', 'name' => 'Bob', 'standard' => '1');
@@ -302,7 +311,7 @@ final class CustomFromTest extends TestCase
         $message_id = '42';
         $rcmail = rcmail::mock();
         $rcmail->mock_config($config_values);
-        $rcmail->mock_message($message_id, $message);
+        $rcmail->mock_message($message_id, $message_fields);
         $rcmail->mock_user(array($identity1, $identity2, $identity3), $user_prefs);
 
         $plugin = self::create_plugin();

@@ -42,7 +42,7 @@ class rcmail
 
 	public function mock_message($id, $message_fields)
 	{
-		$this->messages[$id] = new rcube_message($message_fields);
+		$this->messages[$id] = $message_fields !== null ? new rcube_message($message_fields) : false;
 	}
 
 	public function mock_user($identities, $prefs)
