@@ -101,7 +101,7 @@ class custom_from extends rcube_plugin
         $storage = $rcmail->get_storage();
         $headers = $message_uid !== null ? $storage->get_message($message_uid) : null;
 
-        if ($headers === null) {
+        if (!$headers) {
             return;
         }
 
